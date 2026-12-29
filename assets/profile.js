@@ -60,7 +60,7 @@
   nav.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
-    if (mobile.matches && link.hash === '#about') {
+    if (link.hash === '#about') {
       event.preventDefault();
       history.replaceState(null, '', location.pathname + location.search);
       window.scrollTo({top:0});

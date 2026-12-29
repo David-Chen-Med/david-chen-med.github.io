@@ -22,7 +22,9 @@ for (const {name, lang, other, cv, card} of pages) {
 
   test(name + ' has a complete document, working anchors and a language switch', () => {
     assert.ok(html.includes('<html lang="' + lang + '">'));
-    assert.ok(html.includes('id="language" href="' + other + '"'));
+    const sidebar = html.match(/<aside\b[\s\S]*?<\/aside>/)[0];
+    assert.ok(sidebar.includes('id="language" href="' + other + '"'));
+    assert.ok(sidebar.includes('id="theme"'));
     assert.ok(html.includes('rel="canonical" href="' + host + (lang === 'en' ? name : '') + '"'));
     assert.equal(new Set(ids).size, ids.length, 'IDs must be unique');
     for (const link of links.filter(link => link.startsWith('#'))) {
