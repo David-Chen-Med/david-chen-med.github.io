@@ -186,6 +186,11 @@ textarea{min-width:0;width:100%;padding:8px 12px;border-radius:8px;border:1px so
 .funding data{white-space:nowrap;margin-left:3px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
 .project .link{margin-top:10px}
 .project h3,.timeline h3,.edu h3,.award h3{text-wrap:balance}
+/* Fit the full Chinese project title to its own column, with normal wrapping on phones. */
+html:lang(zh) #neurosense>div{container-type:inline-size}
+@container (min-width:43.75rem){
+ html:lang(zh) #neurosense h3{font-size:clamp(.875rem,1.97cqi,1.1875rem);letter-spacing:-.036em}
+}
 .timeline{padding-left:26px;position:relative}
 .timeline:before{content:"";position:absolute;background:var(--line);width:1px;top:11px;bottom:6px;left:4px}
 .timeline article{border:0;padding:0 0 29px}

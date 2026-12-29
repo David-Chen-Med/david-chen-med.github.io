@@ -143,8 +143,20 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.ok(links.includes('assets/chen-2026-figure-2.jpg'));
     const projects = html.match(/<ol class="projects">[\s\S]*?<\/ol>/)[0];
     assert.equal(collect(projects, /(<li\b)/g).length, 4);
+    if (lang === 'zh-CN') {
+      const title = projects.match(/id="neurosense"[\s\S]*?<h3>([\s\S]*?)<\/h3>/)[1];
+      assert.equal(title, '基于 Pt 单原子/Cu@CuO 核壳纳米线复合界面的可植入式多指标电化学传感器构建及其在帕金森病动态监测中的研究');
+    }
     const training = html.match(/<section [^>]*id="training"[\s\S]*?<\/section>/)[0];
     assert.equal(collect(training, /(<article\b)/g).length, 3);
+    const hydrogel = training.match(/<time>2023–2025<\/time>([\s\S]*?)<\/article>/)[1];
+    const [conference, related] = collect(hydrogel, /<p>([\s\S]*?)<\/p>/g);
+    assert.match(conference, lang === 'en' ? /third author/ : /第三作者/);
+    assert.match(related, lang === 'en' ? /first named inventor/ : /第一发明人/);
+    assert.match(related, lang === 'en' ? /copper nanowire/ : /铜纳米线/);
+    assert.match(related, /2026/);
+    assert.equal(collect(related, /href="([^"]+)"/g)[0], '#patent');
+    assert.equal(collect(html, /(202610130496\.7)/g).length, 1);
     const patent = html.match(/<section [^>]*id="patent"[\s\S]*?<\/section>/)[0];
     assert.doesNotMatch(patent, /<table\b/);
     const summary = patent.match(/<p class="sensor-result">([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
