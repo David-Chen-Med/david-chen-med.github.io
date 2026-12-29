@@ -14,6 +14,6 @@ The site uses plain HTML, CSS and JavaScript. Open `index.html` or `en.html` loc
 
 ## Research graphic
 
-The interactive forest plot presents adjusted odds ratios and 95% confidence intervals from [Chen, Zhou & Cheng (2026), Table 2, Model 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13746176/#fsn372573-tbl-0002), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Published estimates have been re-plotted. No participant records are included.
+Figure 2 is reproduced unchanged from the published PDF of [Chen, Zhou & Cheng (2026), *Food Science & Nutrition*](https://doi.org/10.1002/fsn3.72573), page 9. © 2026 The Author(s). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Selected interface icons are adapted from [Lucide](https://lucide.dev/). See [the icon license](assets/icons-license.txt).

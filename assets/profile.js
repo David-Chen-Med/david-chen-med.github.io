@@ -131,7 +131,7 @@
     try {
       await navigator.clipboard.writeText(value);
       const notice = $('#notice');
-      notice.textContent = value.includes('@') ? (english ? 'Email address copied' : '邮箱地址已复制') : (english ? 'Citation copied' : '引用已复制');
+      notice.textContent = english ? 'Email address copied' : '邮箱地址已复制';
       notice.classList.add('on');
       clearTimeout(timer);
       timer = setTimeout(() => notice.classList.remove('on'), 2200);
@@ -144,24 +144,10 @@
     }
   });
 
-  // Chen, Zhou & Cheng (2026), Table 2, model 2. Published estimates only.
-  const data = JSON.parse($('#estimates').textContent);
-  const fatty = $('#fatty');
-  const group = $('#group');
-  const position = v => (Math.log2(v) + 2) * 100 / 4.4 + '%';
-  function renderPlot() {
-    const items = data[fatty.value][Number(group.value)];
-    for (const [i, [odds, low, high]] of items.entries()) {
-      const plot = document.querySelectorAll('.chart')[i];
-      plot.style.setProperty('--left', position(low));
-      plot.style.setProperty('--mid', position(odds));
-      plot.style.setProperty('--right', position(high));
-      plot.nextElementSibling.textContent = odds.toFixed(2) + ' (' + low.toFixed(2) + '–' + high.toFixed(2) + ')';
-    }
+  // Allow direct links to the published figure without opening it on every visit.
+  function revealFigure() {
+    if (location.hash === '#results') $('#results').open = true;
   }
-  fatty.addEventListener('change', renderPlot);
-  group.addEventListener('change', renderPlot);
-  window.addEventListener('pageshow', renderPlot);
-  if (location.hash === '#results') $('#results').open = true;
-  renderPlot();
+  revealFigure();
+  window.addEventListener('hashchange', revealFigure);
 })();
