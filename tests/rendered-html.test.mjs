@@ -118,6 +118,26 @@ for (const {name, lang, other, cv, card} of pages) {
   });
 
 
+  test(name + ' lists one grant per research project, separately from the EMTS scheme', () => {
+    const entries = collect(html, /<li class="entry project reveal" ([\s\S]*?)<\/li>/g);
+    assert.equal(entries.length, 4);
+    const provincial = lang === 'en' ? 'Provincial grant' : '省级项目资助';
+    const college = lang === 'en' ? 'College grant (Major Project)' : '院级重大项目资助';
+    const grants = [
+      ['project-1', provincial, 6000], ['neurosense', provincial, 6000],
+      ['project-3', provincial, 6000], ['project-4', college, 20000]
+    ];
+    for (const [i, [id, label, amount]] of grants.entries()) {
+      const entry = entries[i];
+      assert.ok(entry.startsWith('id="' + id + '"'));
+      const n = amount.toLocaleString('en-US');
+      const visible = lang === 'en' ? 'RMB ' + n : n + ' 元';
+      assert.deepEqual(collect(entry, /<span class="funding">([\s\S]*?)<\/span>/g),
+        [label + ' <data value="' + amount + '">' + visible + '</data>']);
+    }
+    assert.match(entries[0], /class="funding"[\s\S]*?class="mentorship">[^<]+EMTS/);
+  });
+
   test(name + ' preserves the paper, figure, research sections and sensor data', () => {
     assert.ok(links.includes('https://doi.org/10.1002/fsn3.72573'));
     assert.ok(links.includes('assets/chen-2026-figure-2.jpg'));

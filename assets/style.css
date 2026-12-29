@@ -180,6 +180,10 @@ textarea{min-width:0;width:100%;padding:8px 12px;border-radius:8px;border:1px so
 .project{display:grid;grid-template-columns:42px 1fr;gap:10px}
 .project-num{font:700 19px/1.25 var(--roman);color:var(--accent);font-variant-numeric:lining-nums}
 .program{color:var(--muted);font-size:14px;text-wrap:pretty;margin-top:7px;line-height:1.65}
+.project .program{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 22px}
+.mentorship{grid-column:1/-1}
+.funding{font-size:13px;text-wrap:balance}
+.funding data{white-space:nowrap;margin-left:3px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
 .project .link{margin-top:10px}
 .project h3,.timeline h3,.edu h3,.award h3{text-wrap:balance}
 .timeline{padding-left:26px;position:relative}
@@ -348,6 +352,7 @@ html:has(#wechat-dialog[open]){overflow:hidden}
  .mini-graphic img{width:100%;height:auto}
  .mini-graphic .ico{display:none}
  .contact{padding:26px;gap:15px}
+ .project .program{grid-template-columns:minmax(0,1fr)}
  .project{grid-template-columns:32px 1fr;gap:5px}
  .project-num{font-size:15px}
  .edu{display:grid;gap:6px}
@@ -416,6 +421,7 @@ html:has(#wechat-dialog[open]){overflow:hidden}
  footer{font-size:12px}
 }
 @media (max-width:375px){
+ .funding{font-size:12px}
  :root{--side-pad:16px}
  .photo{width:78px}
  .identity{gap:13px}
