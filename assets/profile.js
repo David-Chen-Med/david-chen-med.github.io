@@ -23,7 +23,7 @@
     root.dataset.theme = dark ? 'dark' : 'light';
     theme.setAttribute('aria-pressed', String(dark));
     theme.title = dark ? (english ? 'Light mode' : '浅色模式') : (english ? 'Dark mode' : '深色模式');
-    $('meta[name=theme-color]').content = dark ? '#0c1320' : '#fcfdff';
+    $('meta[name=theme-color]').content = dark ? '#0c1320' : '#fcfbf9';
   }
   paintTheme(root.dataset.theme ? root.dataset.theme === 'dark' : osTheme.matches);
   theme.addEventListener('click', () => {
@@ -121,6 +121,24 @@
       }
     }, { rootMargin:'0px 0px 12px 0px', threshold:0 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+
+  // Preserve the direct QR image link when dialogs or scripts are unavailable.
+  const wechat = $('#wechat-dialog');
+  const wechatLink = $('[aria-controls="wechat-dialog"]');
+  if (wechat && wechatLink && typeof wechat.showModal === 'function') {
+    wechatLink.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      wechat.showModal();
+    });
+    wechat.querySelector('button').addEventListener('click', () => wechat.close());
+    wechat.addEventListener('click', event => {
+      if (event.target !== wechat) return;
+      const box = wechat.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) wechat.close();
+    });
   }
 
   let timer;
