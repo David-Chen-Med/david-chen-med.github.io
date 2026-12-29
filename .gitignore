@@ -1,0 +1,10 @@
+.DS_Store
+*.docx
+*.doc
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+node_modules/
+__pycache__/

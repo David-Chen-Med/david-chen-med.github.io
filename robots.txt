@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://david-chen-med.github.io/sitemap.xml
