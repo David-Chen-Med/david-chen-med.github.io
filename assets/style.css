@@ -23,7 +23,7 @@ h1,h2,h3,h4,p,ol,figure,dd,dl{margin:0}
 h1,h2,h3,h4,b,strong{font-weight:700}
 h1,h2,h3,h4,.headline,.other-name,.mobile-brand{font-family:var(--roman)}
 nav,.tools,.stamp,.role,.schools,.actions,.section-head span,.eyeline,time,.program,.link,
-.plot summary,figcaption,.patent-data,.mail-list,.notice,footer,dialog,.award b,.more summary{font-family:var(--sans)}
+.plot summary,figcaption,.mail-list,.notice,footer,dialog,.award b,.more summary{font-family:var(--sans)}
 h1,h2,h3,h4{text-wrap:pretty}
 a{text-decoration:none;color:inherit}
 button,textarea{font:inherit;color:inherit}
@@ -75,8 +75,9 @@ html:lang(en) .headline{font-size:clamp(38px,3.4vw,54px);letter-spacing:-.027em;
 .intro a{color:var(--link);font-family:var(--roman);font-weight:600}
 .intro a:hover{text-decoration:underline;text-underline-offset:.2em}
 .intro p{text-wrap:balance}
-.intro p:first-child{text-wrap:pretty}
+.intro p:first-child,.intro .research-focus{text-wrap:pretty}
 html:lang(zh) .intro p{line-break:strict}
+.intro .sensor-work{text-wrap:pretty}
 .intro a[lang=en],.phrase{white-space:nowrap}
 .intro a[rel]{font-weight:400}
 @media(max-width:310px){.intro .phrase,.intro a[lang=en]{white-space:normal}}
@@ -190,33 +191,16 @@ html:lang(en) .award{grid-template-columns:168px 1fr auto}
 }
 .mail button,.notice{background:#ffffff1f;color:white;border-radius:5px;height:36px;padding:0 10px}
 .mail button:hover{background:#ffffff35}
-.patent-data{width:100%;margin:17px 0 0;border-spacing:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;color:var(--body);font-size:15px;line-height:1.5;table-layout:fixed;font-variant-numeric:tabular-nums}
-.patent-data :is(td,th){text-align:right;padding:12px 19px}
-.patent-data tr>:first-child{text-align:left;width:32%}
-.patent-data tr>:last-child{width:37%}
-.patent-data thead th{background:var(--soft);color:var(--muted);font-size:13px;font-weight:540}
-.patent-data tbody :is(td,th){border-top:1px solid var(--line)}
-.patent-data tbody th{font-weight:550;color:var(--ink)}
-.patent-data tbody td{white-space:nowrap}
-.patent-data td:last-child{color:var(--accent);font-weight:570}
-.patent-data th span{white-space:nowrap}
+.patent .sensor-result{text-wrap:balance}
 @media(max-width:600px){
  html:lang(en) .patent .eyeline{column-gap:7px;row-gap:3px;font-size:12px}
  html:lang(en) .patent .eyeline>span+span:before{margin-right:7px}
  .patent h3{text-wrap:balance}
- .patent-data{font-size:14px;margin-top:14px}
- .patent-data :is(td,th){padding:11px 10px}
- .patent-data thead th{font-size:12px}
- .patent-data th span{display:block}
 }
 @media(max-width:374px){
  html:lang(en) .patent .eyeline{display:grid;grid-template-columns:1fr auto}
  html:lang(en) .patent .eyeline time{grid-column:2;grid-row:1}
  html:lang(en) .patent .eyeline>span+span:before{display:none}
-}
-@media(max-width:375px){
- .patent-data{font-size:13px}
- .patent-data :is(td,th){padding:9px 6px}
 }
 footer{padding:26px 0 35px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
 footer a{display:flex;gap:8px;align-items:center}
@@ -227,11 +211,16 @@ dialog::backdrop{background:#09153466;backdrop-filter:blur(5px)}
 dialog>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 dialog button{width:36px;height:36px;border-radius:5px}
 dialog button:hover{background:var(--soft)}
-#wechat-dialog{width:min(344px,calc(100vw - 32px));padding:16px 20px 20px;border-radius:10px}
-#wechat-dialog>div{margin-bottom:10px}
-#wechat-dialog img{width:100%;height:auto;background:#fff;border-radius:3px}
+#wechat-dialog{
+ width:min(388px,100vw - 32px,(100vh - 32px) * 888 / 1191);
+ width:min(388px,100vw - 32px,(100dvh - 32px) * 888 / 1191);
+ max-width:none;max-height:none;padding:0;border:0;border-radius:13px;overflow:hidden;
+ color:#243c55;background:#fff;box-shadow:0 16px 60px #061a3633
+}
+#wechat-dialog img{width:100%;height:auto}
+#wechat-dialog button{position:absolute;top:7px;right:7px;border-radius:50%;background:#f1f4f7}
+#wechat-dialog button:hover{background:#e4eaf1}
 html:has(#wechat-dialog[open]){overflow:hidden}
-@media(max-height:430px){#wechat-dialog{width:min(336px,calc(100dvh - 56px));padding:8px 12px 12px}#wechat-dialog>div{margin-bottom:2px}}
 @media (min-width:1691px){.art{mask-image:linear-gradient(90deg,transparent 28%,#000 63%,#000 77%,transparent 99%)}}
 @media (min-width:961px) and (max-height:880px){
  :root{--top:42px}
@@ -257,6 +246,13 @@ html:has(#wechat-dialog[open]){overflow:hidden}
  .actions{gap:8px}.action{padding:0 12px}
 }
 
+/* Make room for the full research question and keep the sensor description together. */
+@media (min-width:641px){
+ html:lang(zh) .intro{max-width:min(100%,39em)}
+}
+@media (min-width:961px) and (max-width:1290px){
+ html:lang(zh) .art{mask-image:linear-gradient(90deg,transparent 34%,rgba(0,0,0,.13) 71%,#000 100%)}
+}
 @media (max-width:960px){
  :root{--side-pad:max(26px,(100vw - 770px) / 2);--top:0px}
  html{scroll-padding-top:86px}
@@ -384,6 +380,9 @@ html:has(#wechat-dialog[open]){overflow:hidden}
  .mobile-brand{font-size:14px;gap:6px}.mini-photo{width:23px;height:23px}
  .tools a{font-size:12px}.tools button{width:32px}
  .headline{font-size:6.65vw}.mail-address{font-size:14px}
+}
+@media (max-width:340px){
+ html:lang(zh) .intro{font-size:clamp(14px,(100vw - 35px) / 20,15px)}
 }
 @keyframes settle{from{opacity:.15;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes arrive{from{opacity:0;transform:translateY(1.5%)}to{opacity:1;transform:none}}

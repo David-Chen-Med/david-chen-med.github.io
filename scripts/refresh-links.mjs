@@ -11,7 +11,7 @@ function versioned(link) {
   const url = new URL(link, site);
   const path = url.pathname.slice(1);
   if (url.origin !== new URL(site).origin ||
-      !/^(?:Xinyu-Chen-CV(?:-ZH)?\.pdf|assets\/(?:style\.css|profile\.js|wechat-qr\.png|preview(?:-en)?\.png))$/.test(path)) {
+      !/^(?:Xinyu-Chen-CV(?:-ZH)?\.pdf|assets\/(?:style\.css|profile\.js|wechat-card\.jpg|preview(?:-en)?\.png))$/.test(path)) {
     return link;
   }
   if (!versions.has(path)) {
