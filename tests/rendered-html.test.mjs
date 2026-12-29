@@ -67,6 +67,57 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.match(dialog, /<button [^>]*aria-label=/);
   });
 
+  test(name + ' separates the published paper, submitted manuscripts and patent application', () => {
+    const getSection = id => html.split('id="' + id + '"')[1].split('</section>')[0];
+    const published = getSection('publications');
+    assert.equal(collect(published, /(<article\b)/g).length, 1);
+    assert.match(published, /3,456[\s\S]*2\.14[\s\S]*1\.77/);
+    const manuscripts = getSection('manuscripts');
+    assert.doesNotMatch(manuscripts, /<details|<summary|\bhidden\b|10\.1002|Accepted|Published|已接收|已发表/);
+    const entries = collect(manuscripts, /<article\b([\s\S]*?)<\/article>/g);
+    assert.equal(entries.length, 3);
+    assert.deepEqual(collect(manuscripts, /<h3 lang="en">([^<]+)<\/h3>/g), [
+      'Operating History, Interfacial Evolution, and Stability of Oxygen Electrodes in Reversible Solid Oxide Cells',
+      'Progress in Research on AI-Assisted Nanozymes Anti-Tumor Infection Immunity',
+      'Independent External Validation and Replication of the Glycolipid Metabolism 7 Factors (GLM7) Index for Incident Cardiovascular Disease'
+    ]);
+    assert.deepEqual(collect(manuscripts, /<i>([^<]+)<\/i>/g), [
+      'Advanced Science', 'Advanced Science', 'BMC Endocrine Disorders'
+    ]);
+    const clean = entries.map(entry => entry.replace(/<[^>]+>/g, ''));
+    assert.ok(clean[0].includes('X. Chen, G. Zang†, F. Dong†'));
+    assert.ok(clean[1].includes('Y. Li*, Y. Zhao*, X. Chen*, Y. Wang, E. Zheng, F. Liu, H. Sun†, F. Dong†, L. Zhang†'));
+    assert.ok(clean[2].includes(lang === 'en' ? 'X. Chen (second author)' : 'X. Chen（第二作者）'));
+    for (const entry of clean) assert.ok(entry.includes(lang === 'en' ? 'Submitted' : '在投'));
+    assert.equal(clean.filter(entry => entry.includes(lang === 'en' ? 'Invited review' : '约稿综述')).length, 2);
+    const patent = getSection('patent');
+    assert.match(patent, /202610130496\.7/);
+    assert.match(patent, lang === 'en' ? /First inventor/ : /第一发明人/);
+    assert.match(getSection('projects'), /P3HT[\s\S]*1–60 μM[\s\S]*1–100 μM/);
+  });
+
+  test(name + ' shows the full academic record directly and keeps Contact concise', () => {
+    const section = id => html.split('id="' + id + '"')[1].split('</section>')[0];
+    const training = section('training');
+    assert.match(training, /2024–2026[\s\S]*2023–2025[\s\S]*(?:2026\.10|October 2026)/);
+    assert.match(training, /(?:周龙教授|Professor Long Zhou)[\s\S]*(?:臧广超教授|Professor Guangchao Zang)[\s\S]*Mark Orme/);
+    assert.match(section('education'), lang === 'en' ? /Cardiovascular and Renal Precision Medicine, Urinary System/ : /心血管肾脏精准医学、泌尿系统/);
+    const awards = section('awards');
+    assert.equal(collect(awards, /(<div class="award reveal")/g).length, 4);
+    assert.match(awards, lang === 'en' ? /Two university bronze medals, one college first prize and two college second prizes/ : /校赛铜奖 2 次，院赛一等奖 1 次、二等奖 2 次/);
+    assert.match(awards, lang === 'en' ? /Outstanding Youth League Member/ : /优秀团员/);
+    assert.doesNotMatch(awards + section('skills'), /<details|<summary/);
+    assert.match(section('skills'), /SPSS[\s\S]*CV[\s\S]*DPV[\s\S]*XPS[\s\S]*EPR[\s\S]*HRTEM[\s\S]*IELTS 6\.5[\s\S]*520[\s\S]*160/);
+    const contact = section('contact');
+    assert.match(contact, />CONTACT<\/span>/);
+    assert.ok(contact.includes(lang === 'en' ? '>Contact me</h2>' : '>联系我</h2>'));
+    assert.doesNotMatch(contact, /<p\b|NeuroSense|欢迎来信|Feel free to reach out/);
+    const index = html.match(/<div class="research-index">([\s\S]*?)<\/div>/)[1];
+    assert.deepEqual(collect(index, /href="([^"]+)"/g), ['#publications', '#manuscripts', '#patent']);
+    assert.deepEqual(collect(html, /<span class="count">(\d+)<\/span>/g), ['1','3','1','4','3']);
+  });
+
+
   test(name + ' preserves the paper, figure, research sections and sensor data', () => {
     assert.ok(links.includes('https://doi.org/10.1002/fsn3.72573'));
     assert.ok(links.includes('assets/chen-2026-figure-2.jpg'));
@@ -74,7 +125,7 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.equal(collect(projects, /(<li\b)/g).length, 4);
     const training = html.match(/<section [^>]*id="training"[\s\S]*?<\/section>/)[0];
     assert.equal(collect(training, /(<article\b)/g).length, 3);
-    const patent = html.match(/<article [^>]*id="patent"[\s\S]*?<\/article>/)[0];
+    const patent = html.match(/<section [^>]*id="patent"[\s\S]*?<\/section>/)[0];
     assert.doesNotMatch(patent, /<table\b/);
     const summary = patent.match(/<p class="sensor-result">([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
     assert.match(summary, lang === 'en' ? /ascorbic acid and dopamine/ : /抗坏血酸和多巴胺/);
@@ -85,5 +136,8 @@ for (const {name, lang, other, cv, card} of pages) {
 test('Both languages expose the same sections in the same order', () => {
   const anchors = pages.map(({name}) => collect(text(name).match(/<nav\b[\s\S]*?<\/nav>/)[0], /href="(#[^"]+)"/g));
   assert.deepEqual(anchors[0], anchors[1]);
-  assert.ok(anchors[0].includes('#contact') && anchors[0].includes('#publications'));
+  assert.deepEqual(anchors[0], [
+    '#about', '#interests', '#publications', '#manuscripts', '#patent', '#projects',
+    '#training', '#education', '#awards', '#skills', '#contact'
+  ]);
 });

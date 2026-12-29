@@ -86,9 +86,10 @@
       if (bottom || item.target.getBoundingClientRect().top <= limit) active = item;
       else break;
     }
-    if (bottom && location.hash === '#awards') {
-      const honors = ids.find(item => item.target.id === 'awards');
-      if (honors.target.getBoundingClientRect().top >= limit * -0.5) active = honors;
+    // A short final section can share the bottom of the viewport with Contact.
+    if (bottom && location.hash) {
+      const requested = ids.find(item => item.link.hash === location.hash);
+      if (requested && requested.target.getBoundingClientRect().top >= -limit / 2) active = requested;
     }
     bar.classList.toggle('scrolled', scrollY > 138);
     if (active.target.id !== current) {
