@@ -152,12 +152,13 @@ for (const {name, lang, other, cv, card} of pages) {
     const hydrogel = training.match(/<time>2023–2025<\/time>([\s\S]*?)<\/article>/)[1];
     const [conference, related] = collect(hydrogel, /<p>([\s\S]*?)<\/p>/g);
     assert.match(conference, lang === 'en' ? /third author/ : /第三作者/);
-    assert.match(related, lang === 'en' ? /first named inventor/ : /第一发明人/);
-    assert.match(related, lang === 'en' ? /copper nanowire/ : /铜纳米线/);
-    assert.match(related, /2026/);
-    assert.equal(collect(related, /href="([^"]+)"/g)[0], '#patent');
+    assert.equal(related.replace(/<[^>]+>/g, ''), lang === 'en'
+      ? 'I am the first named inventor on the patent application “An Electrochemical Biosensor, Its Preparation Method and Applications”.'
+      : '以第一发明人身份申请发明专利《一种电化学生物传感器、制备方法及应用》。');
     assert.equal(collect(html, /(202610130496\.7)/g).length, 1);
     const patent = html.match(/<section [^>]*id="patent"[\s\S]*?<\/section>/)[0];
+    const patentTitle = patent.match(/<h3>([\s\S]*?)<\/h3>/)[1].replace(/<[^>]+>/g, '');
+    assert.deepEqual(collect(related, /href="#patent">([^<]+)<\/a>/g), [patentTitle]);
     assert.doesNotMatch(patent, /<table\b/);
     const summary = patent.match(/<p class="sensor-result">([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
     assert.match(summary, lang === 'en' ? /ascorbic acid and dopamine/ : /抗坏血酸和多巴胺/);
