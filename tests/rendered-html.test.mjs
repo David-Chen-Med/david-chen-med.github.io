@@ -72,6 +72,9 @@ for (const {name, lang, other, cv, card} of pages) {
     const published = getSection('publications');
     assert.equal(collect(published, /(<article\b)/g).length, 1);
     assert.match(published, /3,456[\s\S]*2\.14[\s\S]*1\.77/);
+    assert.match(published, /<i>Food Science &amp; Nutrition<\/i> · <span class="metrics">Q2 · IF 5\.0<\/span>/);
+    assert.ok(published.includes('14(11), e72573'));
+    assert.doesNotMatch(published, /\bSCIE?\b/);
     const manuscripts = getSection('manuscripts');
     assert.doesNotMatch(manuscripts, /<details|<summary|\bhidden\b|10\.1002|Accepted|Published|已接收|已发表/);
     const entries = collect(manuscripts, /<article\b([\s\S]*?)<\/article>/g);
