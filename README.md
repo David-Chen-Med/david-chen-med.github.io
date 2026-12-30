@@ -35,3 +35,7 @@ Figure 2 is reproduced unchanged from the published PDF of [Chen, Zhou & Cheng (
 Patent drawings 1 and 3 show the device assembly and the serpentine microchannel. Both are original JPEGs from pages 19 and 21 of the [published application CN 121762646 A](https://patents.google.com/patent/CN121762646A/zh).
 
 Selected interface icons are adapted from [Lucide](https://lucide.dev/). See [the icon license](assets/icons-license.txt).
+
+## Contact lettering
+
+The contact block uses local WOFF2 subsets of [Alex Brush](https://fonts.google.com/specimen/Alex+Brush), [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng) and [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) from Google Fonts. The SIL Open Font License files are included in [assets/fonts](assets/fonts/). If the headings change, regenerate the subsets for the new text.

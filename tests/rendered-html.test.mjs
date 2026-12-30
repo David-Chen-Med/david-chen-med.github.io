@@ -126,15 +126,15 @@ for (const {name, lang, other, cv, card} of pages) {
       ? /particle size analysis and thermogravimetric analysis \(TGA\)/
       : /粒径分析与热重分析（TGA）/);
     const contact = section('contact');
-    assert.match(contact, />CONTACT<\/span>/);
-    assert.ok(contact.includes(lang === 'en' ? '>Contact me</h2>' : '>联系我</h2>'));
+    assert.match(contact, />Contact<\/span>/);
+    assert.ok(contact.includes(lang === 'en' ? '>Feel free to reach out.</h2>' : '>期待您的来信</h2>'));
     const note = collect(contact, /<p>([\s\S]*?)<\/p>/g);
     assert.equal(note.length, 1);
     const message = note[0].replace(/<[^>]+>/g, '');
     assert.match(message, lang === 'en'
       ? /^I’m looking for opportunities to continue my studies.*urinary stone disease.*biosensors/
       : /^我正在寻找深造的机会.*泌尿系结石.*生物传感器/);
-    assert.doesNotMatch(contact, /推免|NeuroSense|欢迎来信|Feel free to reach out/);
+    assert.doesNotMatch(contact, /推免|NeuroSense|欢迎来信|Contact me|联系我/);
     const index = html.match(/<div class="research-index">([\s\S]*?)<\/div>/)[1];
     assert.deepEqual(collect(index, /href="([^"]+)"/g), ['#publications', '#manuscripts', '#patent']);
     assert.deepEqual(collect(html, /<span class="count">(\d+)<\/span>/g), ['1','3','1','4','3']);
@@ -207,6 +207,14 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.match(summary, /0\.06 μM.*0\.43 μM.*S\/N = 3/);
   });
 }
+
+test('Contact headings use locally hosted, licensed font subsets', () => {
+  for (const font of ['alex-brush', 'cormorant-garamond-italic', 'ma-shan-zheng']) {
+    assert.ok(text('assets/style.css').includes('fonts/' + font + '.woff2'));
+    assert.equal(bytes('assets/fonts/' + font + '.woff2').toString('ascii', 0, 4), 'wOF2');
+    assert.ok(text('assets/fonts/' + font + '-OFL.txt').includes('SIL OPEN FONT LICENSE'));
+  }
+});
 
 test('Both languages expose the same sections in the same order', () => {
   const anchors = pages.map(({name}) => collect(text(name).match(/<nav\b[\s\S]*?<\/nav>/)[0], /href="(#[^"]+)"/g));
