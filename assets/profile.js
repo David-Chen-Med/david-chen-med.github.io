@@ -163,9 +163,10 @@
     }
   });
 
-  // Allow direct links to the published figure without opening it on every visit.
+  // Open the relevant drawings when a visitor follows a direct figure link.
   function revealFigure() {
-    if (location.hash === '#results') $('#results').open = true;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details.plot')) target.open = true;
   }
   revealFigure();
   window.addEventListener('hashchange', revealFigure);

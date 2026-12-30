@@ -115,14 +115,26 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.match(section('education'), lang === 'en' ? /Cardiovascular and Renal Precision Medicine, Urinary System/ : /心血管肾脏精准医学、泌尿系统/);
     const awards = section('awards');
     assert.equal(collect(awards, /(<div class="award reveal")/g).length, 4);
-    assert.match(awards, lang === 'en' ? /Two university bronze medals, one college first prize and two college second prizes/ : /校赛铜奖 2 次，院赛一等奖 1 次、二等奖 2 次/);
+    const innovation = lang === 'en' ? 'China International College Students’ Innovation Competition' : '中国国际大学生创新大赛';
+    const counts = lang === 'en' ? 'Two university bronze medals, one college first prize and two college second prizes.' : '校赛铜奖 2 次，院赛一等奖 1 次、二等奖 2 次。';
+    assert.ok(awards.includes('<dt>' + innovation + '</dt><dd>' + counts + '</dd>'));
     assert.match(awards, lang === 'en' ? /Outstanding Youth League Member/ : /优秀团员/);
     assert.doesNotMatch(awards + section('skills'), /<details|<summary/);
     assert.match(section('skills'), /SPSS[\s\S]*CV[\s\S]*DPV[\s\S]*XPS[\s\S]*EPR[\s\S]*HRTEM[\s\S]*IELTS 6\.5[\s\S]*520[\s\S]*160/);
+    const methods = section('skills').match(/<dt>(?:材料表征|Characterisation)<\/dt><dd>(.*?)<\/dd>/)[1].replace(/<[^>]+>/g, '');
+    assert.match(methods, lang === 'en'
+      ? /particle size analysis and thermogravimetric analysis \(TGA\)/
+      : /粒径分析与热重分析（TGA）/);
     const contact = section('contact');
     assert.match(contact, />CONTACT<\/span>/);
     assert.ok(contact.includes(lang === 'en' ? '>Contact me</h2>' : '>联系我</h2>'));
-    assert.doesNotMatch(contact, /<p\b|NeuroSense|欢迎来信|Feel free to reach out/);
+    const note = collect(contact, /<p>([\s\S]*?)<\/p>/g);
+    assert.equal(note.length, 1);
+    const message = note[0].replace(/<[^>]+>/g, '');
+    assert.match(message, lang === 'en'
+      ? /^I’m looking for opportunities to continue my studies.*urinary stone disease.*biosensors/
+      : /^我正在寻找深造的机会.*泌尿系结石.*生物传感器/);
+    assert.doesNotMatch(contact, /推免|NeuroSense|欢迎来信|Feel free to reach out/);
     const index = html.match(/<div class="research-index">([\s\S]*?)<\/div>/)[1];
     assert.deepEqual(collect(index, /href="([^"]+)"/g), ['#publications', '#manuscripts', '#patent']);
     assert.deepEqual(collect(html, /<span class="count">(\d+)<\/span>/g), ['1','3','1','4','3']);
@@ -147,6 +159,25 @@ for (const {name, lang, other, cv, card} of pages) {
         [label + ' <data value="' + amount + '">' + visible + '</data>']);
     }
     assert.match(entries[0], /class="funding"[\s\S]*?class="mentorship">[^<]+EMTS/);
+  });
+
+  test(name + ' distinguishes the device design from electrode measurements and links both patent drawings', () => {
+    const patent = html.split('id="patent"')[1].split('</section>')[0];
+    const description = patent.split('<details')[0].replace(/<[^>]+>/g, '');
+    assert.match(description, lang === 'en'
+      ? /microfluidic electrochemical device.*serpentine.*branched.*modified glassy carbon electrode/
+      : /微流控电化学检测装置.*蛇形流道.*树形流道.*修饰玻碳电极/);
+    assert.ok(patent.includes('<details class="plot" id="patent-figures">'));
+    assert.ok(patent.includes('https://patents.google.com/patent/CN121762646A/' + (lang === 'en' ? 'en' : 'zh')));
+    const figures = collect(patent, /<figure>([\s\S]*?)<\/figure>/g);
+    assert.equal(figures.length, 2);
+    for (const [index, n] of [1, 3].entries()) {
+      const file = 'assets/cn121762646a-fig-' + n + '.jpg';
+      assert.deepEqual(collect(figures[index], /href="([^"]+)"/g), [file, file]);
+      assert.deepEqual(collect(figures[index], /src="([^"]+)"/g), [file]);
+      assert.match(figures[index], /alt="[^"]+"/);
+      assert.equal(bytes(file).readUInt16BE(), 0xffd8);
+    }
   });
 
   test(name + ' preserves the paper, figure, research sections and sensor data', () => {

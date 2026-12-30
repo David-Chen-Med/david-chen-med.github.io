@@ -175,6 +175,20 @@ figcaption strong{display:block;font-size:14px;color:var(--body);font-weight:550
 .figure-source{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin-top:5px}
 .figure-source a{white-space:nowrap}
 .figure-source .link{font-size:13px}
+.patent .plot-body{container:drawings / inline-size}
+.patent-drawings{display:grid;gap:18px}
+.patent-drawings figure{min-width:0}
+.patent-drawings .paper-figure{padding:12px}
+.patent-drawings .paper-figure:hover{border-color:var(--link)}
+.patent-drawings figcaption{margin:8px 0 0;gap:2px 8px}
+.patent-source{margin-top:13px;border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font:13px/1.6 var(--sans)}
+.patent-source a{white-space:nowrap}
+@container drawings (min-width:38rem){
+ .patent-drawings{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+ .patent-drawings .paper-figure{aspect-ratio:1}
+ .patent-drawings figure+figure .paper-figure{aspect-ratio:1.5}
+ .patent-drawings img{height:100%;object-fit:contain}
+}
 textarea{min-width:0;width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:15px;color:var(--ink)}
 .projects{list-style:none;padding:0}
 .project{display:grid;grid-template-columns:42px 1fr;gap:10px}
@@ -218,11 +232,14 @@ html:lang(en) .records{font-size:16px;line-height:1.6}
 html:lang(en) .row dt{font:600 14px/1.55 var(--sans);padding-top:2px}
 html:lang(en) #awards .row{grid-template-columns:minmax(200px,30%) minmax(0,1fr)}
 #skills .row{grid-template-columns:minmax(150px,19%) minmax(0,1fr)}
-/* The contact block closes the profile with a compact address book. */
+/* Graduate research interests and email addresses. */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:32px;margin-top:54px;padding:27px 32px;background:#163b63;color:#fff;box-shadow:0 18px 48px #102e4e10}
 .contact-kicker{display:block;margin-bottom:7px;color:#e0a35d;font-size:12px;line-height:1.65;font-weight:800;letter-spacing:.16em}
 .contact h2,html:lang(en) .contact h2{font-size:24px;line-height:1.45;letter-spacing:-.015em;margin:0}
 html:lang(zh) .contact h2{letter-spacing:.04em}
+.contact-intro p{max-width:38em;margin-top:9px;color:#dce7f4;font-size:15px;line-height:1.8;text-wrap:pretty}
+html:lang(zh) .contact-intro p{text-wrap:balance}
+html:lang(en) .contact-intro p{font-size:16px;line-height:1.6}
 .mail-list{display:grid;gap:13px}
 .mail{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:14px}
 .mail>div{min-width:0}
@@ -231,8 +248,8 @@ html:lang(zh) .contact h2{letter-spacing:.04em}
 .mail button{flex-shrink:0;align-self:center;min-width:36px;min-height:36px;color:#deebf8;border-radius:5px}
 .mail button:hover{color:#fff;background:#ffffff1a}
 .mail :focus-visible{outline-color:#fff}
-@media(max-width:680px){
- .contact{grid-template-columns:minmax(0,1fr)}
+@media(max-width:730px),(min-width:961px) and (max-width:1130px){
+ .contact{grid-template-columns:minmax(0,1fr);gap:18px}
  .mail-list{gap:13px;padding-top:15px;border-top:1px solid #ffffff32}
  .mail button.copy{height:40px;width:40px}
 }
@@ -463,6 +480,6 @@ html:has(#wechat-dialog[open]){overflow:hidden}
  .entry,.contact,.edu,.award,.interest{break-inside:avoid}
  .intro{max-width:none}
  .block{margin-top:20px}
- .contact,.contact-kicker,.contact .mail-label,.headline span{color:#143556;background:none!important;box-shadow:none}
+ .contact,.contact-kicker,.contact .mail-label,.contact-intro p,.headline span{color:#143556;background:none!important;box-shadow:none}
  .section-head,.subhead{break-after:avoid}
 }

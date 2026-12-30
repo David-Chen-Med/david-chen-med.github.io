@@ -28,8 +28,10 @@ The first command updates version parameters from file contents. The tests check
 
 After GitHub Pages finishes publishing the main branch, run `node scripts/verify-live.mjs` to compare the live pages and linked files, including both PDFs, with the local versions.
 
-## Research graphic
+## Research figures
 
 Figure 2 is reproduced unchanged from the published PDF of [Chen, Zhou & Cheng (2026), *Food Science & Nutrition*](https://doi.org/10.1002/fsn3.72573), page 9. © 2026 The Author(s). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Patent drawings 1 and 3 show the device assembly and the serpentine microchannel. Both are original JPEGs from pages 19 and 21 of the [published application CN 121762646 A](https://patents.google.com/patent/CN121762646A/zh).
 
 Selected interface icons are adapted from [Lucide](https://lucide.dev/). See [the icon license](assets/icons-license.txt).
