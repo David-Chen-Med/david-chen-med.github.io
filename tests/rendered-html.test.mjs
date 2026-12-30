@@ -132,9 +132,9 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.equal(note.length, 1);
     const message = note[0].replace(/<[^>]+>/g, '');
     assert.match(message, lang === 'en'
-      ? /^I’m looking for opportunities to continue my studies.*urinary stone disease.*biosensors/
-      : /^我正在寻找深造的机会.*泌尿系结石.*生物传感器/);
-    assert.doesNotMatch(contact, /推免|NeuroSense|欢迎来信|Contact me|联系我/);
+      ? /^I’m looking for opportunities to continue my studies and pursue clinical research on urinary stone disease\./
+      : /^我正在寻找深造的机会，希望从事泌尿系结石的临床研究。/);
+    assert.doesNotMatch(contact, /推免|NeuroSense|欢迎来信|Contact me|联系我|生物传感|研发|biosensors/i);
     const index = html.match(/<div class="research-index">([\s\S]*?)<\/div>/)[1];
     assert.deepEqual(collect(index, /href="([^"]+)"/g), ['#publications', '#manuscripts', '#patent']);
     const nav = html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1];
@@ -142,7 +142,7 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.doesNotMatch((nav + index).replace(/<[^>]*>/g, ''), /\d/);
     assert.ok(nav.includes(lang === 'en' ? '>Publications</span>' : '>发表论文</span>'));
     if (lang === 'zh-CN') {
-      assert.ok(message.includes('泌尿系结石的临床研究或医用生物传感器研发。'));
+      assert.equal(message, '我正在寻找深造的机会，希望从事泌尿系结石的临床研究。如果您正在招收学生，我很期待能跟随您学习。');
       assert.equal((note[0].match(/。<\/span>/g) || []).length, 2);
     } else {
       assert.equal(collect(awards, /<div class="award reveal"><time>(\d{4})<\/time>/g).length, 4);

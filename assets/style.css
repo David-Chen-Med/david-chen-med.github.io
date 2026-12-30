@@ -252,7 +252,8 @@ html:lang(en) #awards .row{grid-template-columns:minmax(200px,30%) minmax(0,1fr)
 .contact h2{font:400 30px/1.3 "Ma Shan Zheng","Kaiti SC",KaiTi,var(--roman);letter-spacing:.045em}
 html:lang(en) .contact h2{font:italic 600 32px/1.3 "Cormorant Garamond",var(--roman);letter-spacing:0}
 .contact-intro p{max-width:38em;margin-top:9px;color:#dce7f4;font-size:15px;line-height:1.8;text-wrap:pretty}
-html:lang(zh) .contact-intro p>span{display:block;text-wrap:pretty}
+html:lang(zh) .contact-intro p>span{display:block}
+html:lang(zh) .contact-intro .phrase{display:inline-block;max-width:100%;white-space:normal}
 html:lang(en) .contact-intro p{font-size:16px;line-height:1.6}
 .mail-list{display:grid;gap:13px}
 .mail{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:14px}
@@ -557,21 +558,15 @@ html:lang(en) .project .funding data{color:var(--ochre)}
  html:lang(en) .project h3,html:lang(en) .award h3{font-size:17px}
 }
 /* Give each Chinese sentence the full row when the addresses would force a break. */
-@media screen and (min-width:650px) and (max-width:1279px){
+@media screen and (min-width:650px) and (max-width:1130px){
  html:lang(zh) .contact{grid-template-columns:minmax(0,1fr);gap:17px}
  html:lang(zh) .mail-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:15px;border-top:1px solid #ffffff32}
 }
-@media screen and (min-width:1280px) and (max-width:1310px){
- html:lang(zh) .contact{gap:20px;padding-inline:22px}
- html:lang(zh) .contact-intro p{font-size:14px}
-}
-@media screen and (min-width:1311px) and (max-width:1400px){
- html:lang(zh) .contact{gap:24px;padding-inline:24px}
- html:lang(zh) .contact-intro p{font-size:14.5px}
+@media screen and (min-width:961px){
+ html:lang(zh) .contact-intro p{font-size:16px}
 }
 @media(max-width:649px){
  html:lang(zh) .contact-intro p{font-size:clamp(14px,3.67vw,15px)}
- html:lang(zh) .contact-intro p>span{text-wrap:balance}
  html:lang(zh) .contact-intro p>span+span{margin-top:5px}
 }
 
