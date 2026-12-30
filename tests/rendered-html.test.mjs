@@ -103,7 +103,15 @@ for (const {name, lang, other, cv, card} of pages) {
     const section = id => html.split('id="' + id + '"')[1].split('</section>')[0];
     const training = section('training');
     assert.match(training, /2024–2026[\s\S]*2023–2025[\s\S]*(?:2026\.10|October 2026)/);
-    assert.match(training, /(?:周龙教授|Professor Long Zhou)[\s\S]*(?:臧广超教授|Professor Guangchao Zang)[\s\S]*Mark Orme/);
+    const intro = html.split('id="about"')[1].split('</header>')[0].replace(/<[^>]+>/g, '');
+    assert.ok(intro.includes(lang === 'en'
+      ? 'Under the joint supervision of Professors Jun Cheng and Long Zhou'
+      : '在成军教授和周龙教授的共同指导下'));
+    const firstStudy = training.split('</article>')[0].replace(/<[^>]+>/g, '');
+    assert.ok(firstStudy.includes(lang === 'en'
+      ? 'NHANES cross-sectional study · Jointly supervised by Professors Jun Cheng and Long Zhou'
+      : 'NHANES 横断面研究　成军教授和周龙教授共同指导'));
+    assert.match(training, /(?:臧广超教授|Professor Guangchao Zang)[\s\S]*Mark Orme/);
     assert.match(section('education'), lang === 'en' ? /Cardiovascular and Renal Precision Medicine, Urinary System/ : /心血管肾脏精准医学、泌尿系统/);
     const awards = section('awards');
     assert.equal(collect(awards, /(<div class="award reveal")/g).length, 4);
