@@ -98,6 +98,14 @@
         if (item === active) item.link.setAttribute('aria-current', 'location');
         else item.link.removeAttribute('aria-current');
       }
+      // Keep the current link visible on short desktop displays without scrolling the page.
+      if (!mobile.matches && !nav.matches(':hover, :focus-within')) {
+        const side = nav.closest('aside');
+        const link = active.link.getBoundingClientRect();
+        if (current === 'about') side.scrollTop = 0;
+        else if (link.bottom > side.clientHeight - 8) side.scrollTop += link.bottom - side.clientHeight + 8;
+        else if (link.top < 8) side.scrollTop += link.top - 8;
+      }
       language.setAttribute('href', alternate + (current === 'about' ? '' : '#' + current));
     }
   }

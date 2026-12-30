@@ -137,7 +137,16 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.doesNotMatch(contact, /推免|NeuroSense|欢迎来信|Contact me|联系我/);
     const index = html.match(/<div class="research-index">([\s\S]*?)<\/div>/)[1];
     assert.deepEqual(collect(index, /href="([^"]+)"/g), ['#publications', '#manuscripts', '#patent']);
-    assert.deepEqual(collect(html, /<span class="count">(\d+)<\/span>/g), ['1','3','1','4','3']);
+    const nav = html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1];
+    assert.doesNotMatch(nav, /class="count"|<svg/);
+    assert.doesNotMatch((nav + index).replace(/<[^>]*>/g, ''), /\d/);
+    assert.ok(nav.includes(lang === 'en' ? '>Publications</span>' : '>发表论文</span>'));
+    if (lang === 'zh-CN') {
+      assert.ok(message.includes('泌尿系结石的临床研究或医用生物传感器研发。'));
+      assert.equal((note[0].match(/。<\/span>/g) || []).length, 2);
+    } else {
+      assert.equal(collect(awards, /<div class="award reveal"><time>(\d{4})<\/time>/g).length, 4);
+    }
   });
 
 
@@ -153,6 +162,10 @@ for (const {name, lang, other, cv, card} of pages) {
     for (const [i, [id, label, amount]] of grants.entries()) {
       const entry = entries[i];
       assert.ok(entry.startsWith('id="' + id + '"'));
+      if (lang === 'en') {
+        assert.match(entry, /^id="[^"]+"><time class="project-year">/);
+        assert.ok(entry.includes('class="project-type">Research Project</span>'));
+      }
       const n = amount.toLocaleString('en-US');
       const visible = lang === 'en' ? 'RMB ' + n : n + ' 元';
       assert.deepEqual(collect(entry, /<span class="funding">([\s\S]*?)<\/span>/g),
