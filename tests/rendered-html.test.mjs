@@ -122,7 +122,7 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.match(training, /2024–2026[\s\S]*2023–2025[\s\S]*(?:2026\.10|October 2026)/);
     const intro = html.split('id="about"')[1].split('</header>')[0].replace(/<[^>]+>/g, '');
     assert.ok(intro.includes(lang === 'en'
-      ? 'Under the joint supervision of Professors Jun Cheng and Long Zhou'
+      ? 'Jun Cheng and Long Zhou jointly supervised my work in clinical epidemiology'
       : '在成军教授和周龙教授的共同指导下'));
     const firstStudy = training.split('</article>')[0].replace(/<[^>]+>/g, '');
     assert.ok(firstStudy.includes(lang === 'en'
@@ -255,4 +255,28 @@ test('Both languages expose the same sections in the same order', () => {
     '#about', '#interests', '#publications', '#manuscripts', '#patent', '#projects',
     '#training', '#education', '#awards', '#skills', '#contact'
   ]);
+});
+
+test('English About links each mentor to their own academic profile', () => {
+  const intro = text('en.html').match(/<div class="intro">([\s\S]*?)<\/div>/)[1];
+  const paragraphs = collect(intro, /<p>([\s\S]*?)<\/p>/g);
+  assert.equal(paragraphs.length, 2);
+  assert.match(paragraphs[0], /University of Leicester.*Clinical Medicine at CQMU/);
+  const mentors = Array.from(paragraphs[0].matchAll(
+    /<a [^>]*href="([^"]+)"[^>]*><strong>([^<]+)<\/strong><\/a>/g
+  ), ([, url, name]) => [name, url]);
+  assert.equal(mentors.length, 5);
+  assert.deepEqual(Object.fromEntries(mentors), {
+    'Mark Orme': 'https://le.ac.uk/people/mark-orme',
+    'Guangchao Zang': 'https://orcid.org/0000-0001-9533-6436',
+    'Jun Cheng': 'https://orcid.org/0000-0002-6662-4639',
+    'Long Zhou': 'https://orcid.org/0000-0003-1325-888X',
+    'Feng Dong': 'https://orcid.org/0009-0007-5087-3757'
+  });
+  assert.match(paragraphs[0], /At Leicester, Dr&nbsp;.*Mark Orme.*music.*exercise during pulmonary rehabilitation/);
+  assert.match(paragraphs[0], /Feng Dong<\/strong><\/a> at Army Medical University/);
+  assert.match(paragraphs[1], /postgraduate study in urology.*clinical research.*urinary stones/);
+  assert.match(paragraphs[1], /metabolic disorders.*urinary stones/);
+  assert.ok(paragraphs[1].includes('href="https://doi.org/10.1002/fsn3.72573"'));
+  assert.ok(paragraphs[1].includes('href="#neurosense"'));
 });

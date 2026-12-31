@@ -4,7 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const root = document.documentElement;
   const english = root.lang === 'en';
-  const mobile = matchMedia(english ? '(max-width: 960px), (max-height: 479px)' : '(max-width: 960px)');
+  const mobile = matchMedia('(max-width: 960px), (max-height: 479px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const osTheme = matchMedia('(prefers-color-scheme: dark)');
   const nav = $('#navigation');
@@ -98,14 +98,6 @@
       for (const item of ids) {
         if (item === active) item.link.setAttribute('aria-current', 'location');
         else item.link.removeAttribute('aria-current');
-      }
-      // Only the Chinese desktop sidebar has its own scroll area.
-      if (!english && !mobile.matches && !nav.matches(':hover, :focus-within')) {
-        const side = nav.closest('aside');
-        const link = active.link.getBoundingClientRect();
-        if (current === 'about') side.scrollTop = 0;
-        else if (link.bottom > side.clientHeight - 8) side.scrollTop += link.bottom - side.clientHeight + 8;
-        else if (link.top < 8) side.scrollTop += link.top - 8;
       }
       language.setAttribute('href', alternate + (current === 'about' ? '' : '#' + current));
     }
