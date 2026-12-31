@@ -37,6 +37,23 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.doesNotMatch(html, /\\n|undefined|null<\/p>/);
   });
 
+  test(name + ' shows the correct profile name and keeps sentences together', () => {
+    const identity = html.match(/<div class="who">([\s\S]*?)<\/div>/)[1];
+    if (lang === 'en') {
+      assert.ok(identity.includes('<h1>Xinyu Chen</h1>'));
+      assert.doesNotMatch(identity, /陈信宇|other-name/);
+      return;
+    }
+    assert.ok(identity.includes('<h1>陈信宇</h1>'));
+    const intro = html.match(/<div class="intro">([\s\S]*?)<\/div>/)[1];
+    assert.doesNotMatch(intro, /<br\b|class="phrase"/);
+    const sentences = collect(intro, /<p\b[^>]*>([\s\S]*?)<\/p>/g).map(p => p.replace(/<[^>]+>/g, ''));
+    assert.equal(sentences.length, 4);
+    for (const sentence of sentences) assert.match(sentence, /^[^。]+。$/);
+    assert.match(sentences[2], /NHANES 数据研究了.*发表论文。$/);
+    assert.match(sentences[3], /研制可植入式电化学传感器.*NeuroSense AI。$/);
+  });
+
   test(name + ' serves the correct CV and current versions of all changing files', () => {
     const pdfs = links.filter(link => /\.pdf(?:\?|$)/i.test(link) && !link.includes('://'));
     assert.deepEqual(pdfs, [cv + '?v=' + digest(cv)]);
