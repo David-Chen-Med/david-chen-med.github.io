@@ -181,7 +181,9 @@ for (const {name, lang, other, cv, card} of pages) {
       assert.ok(entry.startsWith('id="' + id + '"'));
       if (lang === 'en') {
         assert.match(entry, /^id="[^"]+"><time class="project-year">/);
-        assert.ok(entry.includes('class="project-type">Research Project</span>'));
+        assert.match(entry, /<div class="project-body">\s*<h3>[^<]+<\/h3>\s*<div class="project-field">[^<]+<span>· (Project lead|Team member)<\/span><\/div>\s*<p>/);
+        assert.match(entry, /<\/div>\s*<span class="project-type">Research Project<\/span>\s*$/);
+        assert.match(entry, /<details class="project-details">\s*<summary><span class="funding">/);
       }
       const n = amount.toLocaleString('en-US');
       const visible = lang === 'en' ? 'RMB ' + n : n + ' 元';

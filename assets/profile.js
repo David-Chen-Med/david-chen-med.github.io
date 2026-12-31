@@ -4,7 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const root = document.documentElement;
   const english = root.lang === 'en';
-  const mobile = matchMedia('(max-width: 960px)');
+  const mobile = matchMedia(english ? '(max-width: 960px), (max-height: 479px)' : '(max-width: 960px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const osTheme = matchMedia('(prefers-color-scheme: dark)');
   const nav = $('#navigation');
@@ -75,7 +75,8 @@
     event.preventDefault();
     history.replaceState(null, '', location.pathname + location.search);
     window.scrollTo({top:0});
-    (mobile.matches ? $('.mobile-brand') : nav.firstElementChild).focus({preventScroll:true});
+    const homeControl = mobile.matches ? (bar.querySelector('.mobile-brand').offsetWidth ? $('.mobile-brand') : trigger) : nav.firstElementChild;
+    homeControl.focus({preventScroll:true});
   });
   function track() {
     redraw = false;
@@ -98,8 +99,8 @@
         if (item === active) item.link.setAttribute('aria-current', 'location');
         else item.link.removeAttribute('aria-current');
       }
-      // Keep the current link visible on short desktop displays without scrolling the page.
-      if (!mobile.matches && !nav.matches(':hover, :focus-within')) {
+      // Only the Chinese desktop sidebar has its own scroll area.
+      if (!english && !mobile.matches && !nav.matches(':hover, :focus-within')) {
         const side = nav.closest('aside');
         const link = active.link.getBoundingClientRect();
         if (current === 'about') side.scrollTop = 0;
