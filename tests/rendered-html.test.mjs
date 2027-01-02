@@ -45,13 +45,15 @@ for (const {name, lang, other, cv, card} of pages) {
       return;
     }
     assert.ok(identity.includes('<h1>陈信宇</h1>'));
+    assert.doesNotMatch(identity, /Xinyu Chen|other-name/);
     const intro = html.match(/<div class="intro">([\s\S]*?)<\/div>/)[1];
     assert.doesNotMatch(intro, /<br\b|class="phrase"/);
     const sentences = collect(intro, /<p\b[^>]*>([\s\S]*?)<\/p>/g).map(p => p.replace(/<[^>]+>/g, ''));
-    assert.equal(sentences.length, 4);
+    assert.equal(sentences.length, 3);
+    assert.doesNotMatch(intro, /我关注泌尿系结石/);
     for (const sentence of sentences) assert.match(sentence, /^[^。]+。$/);
-    assert.match(sentences[2], /NHANES 数据研究了.*发表论文。$/);
-    assert.match(sentences[3], /研制可植入式电化学传感器.*NeuroSense AI。$/);
+    assert.match(sentences[1], /NHANES 数据研究了.*发表论文。$/);
+    assert.match(sentences[2], /研制可植入式电化学传感器.*NeuroSense AI。$/);
   });
 
   test(name + ' serves the correct CV and current versions of all changing files', () => {
@@ -148,9 +150,6 @@ for (const {name, lang, other, cv, card} of pages) {
     const note = collect(contact, /<p>([\s\S]*?)<\/p>/g);
     assert.equal(note.length, 1);
     const message = note[0].replace(/<[^>]+>/g, '');
-    assert.match(message, lang === 'en'
-      ? /^I’m looking for opportunities to continue my studies and pursue clinical research on urinary stone disease\./
-      : /^我正在寻找深造的机会，希望从事泌尿系结石的临床研究。/);
     assert.doesNotMatch(contact, /推免|NeuroSense|欢迎来信|Contact me|联系我|生物传感|研发|biosensors/i);
     const index = html.match(/<div class="research-index">([\s\S]*?)<\/div>/)[1];
     assert.deepEqual(collect(index, /href="([^"]+)"/g), ['#publications', '#manuscripts', '#patent']);
@@ -159,9 +158,9 @@ for (const {name, lang, other, cv, card} of pages) {
     assert.doesNotMatch((nav + index).replace(/<[^>]*>/g, ''), /\d/);
     assert.ok(nav.includes(lang === 'en' ? '>Publications</span>' : '>发表论文</span>'));
     if (lang === 'zh-CN') {
-      assert.equal(message, '我正在寻找深造的机会，希望从事泌尿系结石的临床研究。如果您正在招收学生，我很期待能跟随您学习。');
-      assert.equal((note[0].match(/。<\/span>/g) || []).length, 2);
+      assert.equal(note[0], '我正在寻找深造的机会，如果您正在招收学生，我很期待能跟随您学习。');
     } else {
+      assert.match(message, /^I’m looking for opportunities to continue my studies and pursue clinical research on urinary stone disease\./);
       assert.equal(collect(awards, /<div class="award reveal"><time>(\d{4})<\/time>/g).length, 4);
     }
   });
