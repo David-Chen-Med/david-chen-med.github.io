@@ -160,7 +160,7 @@ for (const {name, lang, other, cv, card} of pages) {
     if (lang === 'zh-CN') {
       assert.equal(note[0], '我正在寻找深造的机会，如果您正在招收学生，我很期待能跟随您学习。');
     } else {
-      assert.match(message, /^I’m looking for opportunities to continue my studies and pursue clinical research on urinary stone disease\./);
+      assert.equal(message, 'I’m looking for opportunities to continue my studies. If you’re accepting new students, I’d be grateful for the chance to learn from you.');
       assert.equal(collect(awards, /<div class="award reveal"><time>(\d{4})<\/time>/g).length, 4);
     }
   });
@@ -274,8 +274,8 @@ test('English About links each mentor to their own academic profile', () => {
   });
   assert.match(paragraphs[0], /At Leicester, Dr&nbsp;.*Mark Orme.*music.*exercise during pulmonary rehabilitation/);
   assert.match(paragraphs[0], /Feng Dong<\/strong><\/a> at Army Medical University/);
-  assert.match(paragraphs[1], /postgraduate study in urology.*clinical research.*urinary stones/);
-  assert.match(paragraphs[1], /metabolic disorders.*urinary stones/);
+  assert.ok(paragraphs[0].endsWith('I am seeking opportunities for postgraduate study.'));
+  assert.doesNotMatch(intro, /urology|urinary stones?|urolithiasis/i);
   assert.ok(paragraphs[1].includes('href="https://doi.org/10.1002/fsn3.72573"'));
   assert.ok(paragraphs[1].includes('href="#neurosense"'));
 });
